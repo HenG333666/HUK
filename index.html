@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="游讯堂 - 提供最新游戏资讯、深度评测、攻略秘籍和视频解说，是硬核玩家的首选游戏社区">
+    <meta name="keywords" content="游戏资讯,游戏评测,游戏攻略,游戏视频,游讯堂">
+    <meta name="author" content="游讯堂">
+    <title>游讯堂 - 游戏资讯 | 攻略 | 评测 | 视频</title>
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" defer>
+    <!-- Google Fonts: 现代字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="游戏资讯网页banner图设计.png" as="image" imagesrcset="游戏资讯网页banner图设计.png" imagesizes="100vw">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            transition: background 0.25s ease, color 0.2s ease;
+            line-height: 1.5;
+        }
+
+        /* CSS 变量 - 明亮主题 */
+        :root {
+            --bg-body: #f7f9fc;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --border-light: #e9ecef;
+            --text-primary: #1e2a3e;
+            --text-secondary: #4a5b6e;
+            --text-muted: #7c8b9c;
+            --accent: #6366f1;
+            --accent-dark: #4f46e5;
+            --accent-soft: #e0e7ff;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.03), 0 4px 8px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.05);
+            --shadow-lg: 0 12px 30px rgba(0,0,0,0.08);
+            --header-bg: rgba(255,255,255,0.95);
+            --gradient-primary: linear-gradient(135deg, var(--accent), #a855f7);
+            --gradient-secondary: linear-gradient(135deg, #f472b6, #ec4899);
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* 深色主题 */
+        body.dark {
+            --bg-body: #0f1724;
+            --bg-surface: #1e293b;
+            --bg-card: #1e293b;
+            --border-light: #2d3a4e;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #818cf8;
+            --accent-dark: #6366f1;
+            --accent-soft: #2d3a5e;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.15);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.2);
+            --shadow-lg: 0 12px 30px rgba(0,0,0,0.25);
+            --header-bg: rgba(15,23,36,0.95);
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-surface);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-light);
+            border-radius: 4px;
+            transition: background var(--transition-fast);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 加载动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            animation: fadeIn var(--transition-slow) ease-out;
+        }
+
+        /* 脉冲动画 */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* 呼吸动画 */
+        @keyframes breathe {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* 悬停效果 */
+        .hover-lift {
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 渐变文字 */
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 布局容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 头部导航 */
+        .header {
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(16px);
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 100;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.02);
+        }
+        .logo span {
+            font-weight: 500;
+            font-size: 0.9rem;
+            background: none;
+            color: var(--text-secondary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            display: flex;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 48px;
+            padding: 8px 16px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            border-color: var(--accent);
+        }
+        .search-bar i {
+            color: var(--text-muted);
+            margin-right: 8px;
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 8px 10px;
+            width: 100%;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .theme-toggle, .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 50%;
+        }
+        .theme-toggle:hover, .mobile-menu-btn:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        /* 分类标签导航 */
+        .categories {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: 12px 0;
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+            transition: all 0.3s ease;
+        }
+        .category-list {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            list-style: none;
+            align-items: center;
+        }
+        .category-item {
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            position: relative;
+        }
+        .category-item.active {
+            color: var(--accent);
+        }
+        .category-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .category-item:hover {
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Banner样式 */
+        .banner {
+            width: 100%;
+            margin: 24px 0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+        .banner:hover {
+            transform: translateY(-2px);
+        }
+        .banner-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .banner:hover .banner-img {
+            transform: scale(1.02);
+        }
+
+        /* 主要内容网格 */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        /* 文章卡片 */
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .post-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left var(--transition-slow);
+        }
+        .post-card:hover::before {
+            left: 100%;
+        }
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .card-media {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            background: #2d3748;
+            transition: transform var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+        }
+        .post-card:hover .card-media {
+            transform: scale(1.03);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            border:0;
+        }
+        .video-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            transition: all var(--transition-normal);
+            z-index: 10;
+        }
+        .video-wrapper:hover .video-overlay {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(99, 102, 241, 0.9);
+        }
+        .card-content {
+            padding: 24px 28px;
+        }
+        .post-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .post-meta i {
+            margin-right: 4px;
+            color: var(--accent);
+        }
+        .post-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+            transition: color var(--transition-normal);
+            position: relative;
+            display: inline-block;
+        }
+        .post-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width var(--transition-normal);
+        }
+        .post-card:hover .post-title {
+            color: var(--accent);
+        }
+        .post-card:hover .post-title::after {
+            width: 100%;
+        }
+        .post-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            transition: color var(--transition-normal);
+        }
+        .post-card:hover .post-excerpt {
+            color: var(--text-primary);
+        }
+        .tag-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .tag {
+            background: var(--accent-soft);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent-dark);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        .tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left var(--transition-normal);
+            z-index: 1;
+        }
+        .tag span {
+            position: relative;
+            z-index: 2;
+        }
+        .tag:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+        .tag:hover::before {
+            left: 0;
+        }
+        .tag:hover span {
+            color: white;
+        }
+        .btn-read {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--accent);
+            font-weight: 600;
+            transition: all var(--transition-normal);
+            position: relative;
+            padding-right: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .btn-read::after {
+            content: '→';
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: transform var(--transition-normal);
+        }
+        .btn-read:hover {
+            color: var(--accent-dark);
+        }
+        .btn-read:hover::after {
+            transform: translateX(4px);
+        }
+        .btn-read:focus {
+            outline: none;
+        }
+        .btn-read:focus::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+            animation: pulse 1s infinite;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .widget {
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-light);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        .widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: transform var(--transition-normal);
+        }
+        .widget:hover::before {
+            transform: scaleY(1);
+        }
+        .widget:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        .widget h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+            padding-left: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .widget h3 i {
+            color: var(--accent);
+            transition: transform var(--transition-normal);
+        }
+        .widget:hover h3 i {
+            transform: rotate(15deg) scale(1.1);
+        }
+        .trending-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            align-items: center;
+            padding: 12px;
+            border-radius: 16px;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        .trending-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0.1;
+            transition: left var(--transition-normal);
+        }
+        .trending-item:hover::before {
+            left: 0;
+        }
+        .trending-item:hover {
+            background: var(--accent-soft);
+            transform: translateX(8px);
+        }
+        .trending-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #2d3748;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+        .trending-item:hover .trending-img {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: var(--shadow-md);
+        }
+        .trending-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            transition: color var(--transition-normal);
+            position: relative;
+            z-index: 2;
+        }
+        .trending-item:hover .trending-title {
+            color: var(--accent);
+        }
+        /* 评分动画 */
+        .score-badge {
+            animation: breathe 2s infinite;
+        }
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border-light);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 游戏评分模拟小元件 */
+        .score-badge {
+            background: var(--accent);
+            color: white;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .score-badge:hover {
+            background: var(--accent-dark);
+            transform: scale(1.05);
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 48px 0;
+            border-top: 1px solid var(--border-light);
+            margin-top: 64px;
+            color: var(--text-muted);
+            background: var(--bg-surface);
+        }
+        .footer p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* 响应式 */
+        @media (max-width: 992px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .widget {
+                flex: 1;
+                min-width: 280px;
+            }
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            .nav-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .search-bar {
+                max-width: none;
+            }
+            .category-list {
+                gap: 20px;
+                overflow-x: auto;
+                padding-bottom: 8px;
+                scrollbar-width: thin;
+            }
+            .category-list::-webkit-scrollbar {
+                height: 4px;
+            }
+            .category-list::-webkit-scrollbar-track {
+                background: var(--border-light);
+                border-radius: 2px;
+            }
+            .category-list::-webkit-scrollbar-thumb {
+                background: var(--accent);
+                border-radius: 2px;
+            }
+            .banner {
+                margin: 16px 0;
+            }
+            .main-grid {
+                margin: 24px 0;
+            }
+            .card-content {
+                padding: 20px 24px;
+            }
+            .post-title {
+                font-size: 1.4rem;
+            }
+            .sidebar {
+                flex-direction: column;
+            }
+            .widget {
+                min-width: auto;
+            }
+        }
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.6rem;
+            }
+            .category-item {
+                white-space: nowrap;
+            }
+            .banner-img {
+                height: 180px;
+            }
+            .card-media {
+                max-height: 200px;
+            }
+            .post-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+        .no-results {
+            text-align: center;
+            padding: 80px 40px;
+            background: var(--bg-card);
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+            margin: 40px 0;
+        }
+        .no-results i {
+            font-size: 4rem;
+            opacity: 0.3;
+            margin-bottom: 16px;
+        }
+        .no-results h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        .no-results p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">
+                🛜游讯堂 <span>GAME INSIGHT</span>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="搜索游戏、攻略或评测...">
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="categories">
+    <div class="container">
+        <ul class="category-list" id="categoryList">
+            <li class="category-item active" data-cat="all">全部</li>
+            <li class="category-item" data-cat="news">新游快讯</li>
+            <li class="category-item" data-cat="review">深度评测</li>
+            <li class="category-item" data-cat="guide">攻略秘籍</li>
+            <li class="category-item" data-cat="video">视频解说</li>
+        </ul>
+    </div>
+</div>
+
+<!-- 主页Banner -->
+<div class="banner">
+    <div class="container">
+        <img src="游戏资讯网页banner图设计.png" alt="游讯堂Banner" class="banner-img">
+    </div>
+</div>
+
+<main class="container">
+    <div class="main-grid">
+        <!-- 左侧文章流 -->
+        <div class="posts-list" id="postsContainer">
+            <!-- 动态渲染JS -->
+        </div>
+
+        <!-- 右侧边栏 -->
+        <aside class="sidebar">
+            <div class="widget">
+                <h3><i class="fas fa-fire"></i> 热门游戏榜</h3>
+                <div id="trendingGames">
+                    <!-- 动态热门 -->
+                </div>
+            </div>
+            <div class="widget">
+                <h3><i class="fas fa-video"></i> 本周精选视频</h3>
+                <div id="featuredVideos"></div>
+            </div>
+            <div class="widget">
+                <h3><i class="fas fa-trophy"></i> 编辑评分推荐</h3>
+                <div id="topRated"></div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 游讯堂 | 图文视频融合 · 硬核玩家社区 | 攻略数据实时更新</p>
+    </div>
+</footer>
+
+<script>
+    // ---------- 模拟丰富的数据：图文+视频结合，涵盖不同分类 ----------
+    const postsData = [
+        {
+            id: 1,
+            title: "《艾尔登法环：黄金树幽影》首发评测：超越预期的史诗终章",
+            excerpt: "宫崎英高再度封神？DLC体量堪比续作，全新地图设计令人惊叹，战斗系统新增8种新武器类型...",
+            type: "review",
+            category: "review",
+            cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",  // 艾尔登法环
+            isVideo: false,
+            videoUrl: "",
+            tags: ["评测", "宫崎英高", "9.5分"],
+            meta: "2025-04-18 · 深度评测",
+            score: 9.5
+        },
+        {
+            id: 2,
+            title: "【视频攻略】30分钟无伤速通《黑神话：悟空》最终Boss战解析",
+            excerpt: "手把手教你识破Boss所有机制，包含识破时机、法术搭配、装备选择，附时间戳分段讲解。",
+            type: "video",
+            category: "video",
+            cover: "",
+            isVideo: true,
+            videoUrl: "https://www.youtube.com/embed/ScMzIvxBSi4",  // 黑神话悟空相关视频
+            videoPlaceholder: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",  // 黑神话悟空
+            tags: ["黑神话", "无伤攻略", "硬核"],
+            meta: "2025-04-15 · 5.2w次播放",
+            score: null
+        },
+        {
+            id: 3,
+            title: "《暗黑破坏神4》第三赛季开荒指南：死灵法师速升70级",
+            excerpt: "赛季祝福+地下城路线，从1级到难4完整图文流程，附赠巅峰盘模拟器思路。",
+            type: "guide",
+            category: "guide",
+            cover: "https://blizzard.gamespress.com/zh-CN/sites/default/files/styles/thumbnail_1200/public/diablo4_necromancer_screenshot_01.jpg",  // 暗黑破坏神4死灵法师
+            isVideo: false,
+            tags: ["暗黑4", "开荒", "死灵法师"],
+            meta: "2025-04-12 · 攻略组",
+            score: null
+        },
+        {
+            id: 4,
+            title: "国产独立游戏《动物迷城》发售首周销量破50万！制作人专访",
+            excerpt: "像素风格+越狱题材成为黑马，开发组透露未来将推出创意工坊。",
+            type: "news",
+            category: "news",
+            cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1735700/header.jpg",  // 动物迷城
+            isVideo: false,
+            tags: ["独立游戏", "国产", "销量捷报"],
+            meta: "2025-04-10 · 游戏快讯",
+            score: null
+        },
+        {
+            id: 5,
+            title: "【视频评测】《最终幻想7：重生》 vs 原作经典场景对比",
+            excerpt: "从米德加到忘却之都，画面、剧情演出全面进化，老玩家泪目细节全收录。",
+            type: "video",
+            category: "video",
+            isVideo: true,
+            videoUrl: "https://www.youtube.com/embed/dNDcRBRiM9w",  // 最终幻想7相关视频
+            cover: "",
+            videoPlaceholder: "https://cdn.cloudflare.steamstatic.com/steam/apps/1499680/header.jpg",  // 最终幻想7重生
+            tags: ["最终幻想", "情怀", "4K"],
+            meta: "2025-04-08 · 6.7w次观看",
+            score: 9.2
+        },
+        {
+            id: 6,
+            title: "硬核向：怪物猎人荒野 太刀『登龙剑』帧数判定与实战连携",
+            excerpt: "帧数大佬拆解新作太刀机制，附赠练习mod推荐，从入门到竞速。",
+            type: "guide",
+            category: "guide",
+            cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/2078850/header.jpg",  // 怪物猎人荒野
+            isVideo: false,
+            tags: ["怪物猎人", "太刀", "帧数分析"],
+            meta: "2025-04-05 · 进阶攻略",
+            score: null
+        },
+        {
+            id: 7,
+            title: "Steam周销榜：《庄园领主》三连冠，《星露谷物语》再回前十",
+            excerpt: "策略新游持续火爆，同时V社公开了夏季大促日期。",
+            type: "news",
+            category: "news",
+            cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1363080/header.jpg",  // 庄园领主
+            isVideo: false,
+            tags: ["Steam", "榜单", "促销"],
+            meta: "2025-04-03 · 数据向",
+            score: null
+        }
+    ];
+
+    // 额外视频补充用于侧边栏精选视频
+    const sideVideos = [
+        { title: "《幻兽帕鲁》新版本四大神兽捕捉技巧", views: "3.2w", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg" },  // 幻兽帕鲁
+        { title: "《街霸6》高手对局: 肯的瞬发连段教学", views: "1.8w", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1364780/header.jpg" },  // 街霸6
+        { title: "《潜行者2》前30分钟实机演示", views: "4.1w", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1643520/header.jpg" }  // 潜行者2
+    ];
+
+    const trendingGamesList = [
+        { name: "艾尔登法环", score: "9.6", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" },  // 艾尔登法环
+        { name: "黑神话：悟空", score: "9.8", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg" },  // 黑神话悟空
+        { name: "最终幻想7重生", score: "9.2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1499680/header.jpg" },  // 最终幻想7
+        { name: "幻兽帕鲁", score: "8.9", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg" }  // 幻兽帕鲁
+    ];
+
+    const topRatedGames = [
+        { name: "《博德之门3》", rating: "96", desc: "年度最佳CRPG", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg" },  // 博德之门3
+        { name: "《塞尔达传说：王国之泪》", rating: "95", desc: "究极手创意", img: "https://assets.nintendo.com/image/upload/c_pad,f_auto,h_613,q_auto,w_1089/ncom/en_US/games/switch/t/the-legend-of-zelda-tears-of-the-kingdom-switch/hero" },  // 塞尔达传说
+        { name: "《女神异闻录3 Reload》", rating: "89", desc: "经典焕新", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1809430/header.jpg" }  // 女神异闻录3
+    ];
+
+    let currentCategory = "all";
+    let searchKeyword = "";
+
+    // 渲染主内容
+    function renderPosts() {
+        let filtered = [...postsData];
+        if (currentCategory !== "all") {
+            filtered = filtered.filter(post => post.category === currentCategory);
+        }
+        if (searchKeyword.trim() !== "") {
+            const kw = searchKeyword.trim().toLowerCase();
+            filtered = filtered.filter(post => 
+                post.title.toLowerCase().includes(kw) || 
+                post.excerpt.toLowerCase().includes(kw) ||
+                post.tags.some(t => t.toLowerCase().includes(kw))
+            );
+        }
+
+        const container = document.getElementById("postsContainer");
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="no-results"><i class="fas fa-gamepad" style="font-size: 3rem; opacity:0.5;"></i><h3>没有找到相关游戏资讯</h3><p>试试其他关键词或分类~</p></div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(post => {
+            let mediaHtml = "";
+            if (post.isVideo) {
+                // 视频嵌入（使用真实的iframe或占位，为了演示美观使用youtube embed风格）
+                let videoId = "";
+                if (post.videoUrl && post.videoUrl.includes("youtube.com/embed/")) {
+                    videoId = post.videoUrl.split("/embed/")[1]?.split("?")[0];
+                } else {
+                    videoId = "dQw4w9WgXcQ"; // fallback示例ID
+                }
+                const embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                mediaHtml = `<div class="video-wrapper"><iframe src="${embedUrl}" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+            } else {
+                mediaHtml = `<img class="card-media" src="${post.cover}" alt="${post.title}" loading="lazy">`;
+            }
+
+            // 评分展示（如果有）
+            const scoreHtml = post.score ? `<span class="score-badge" style="margin-left: 8px;"><i class="fas fa-star"></i> ${post.score}</span>` : "";
+
+            return `
+                <article class="post-card">
+                    ${mediaHtml}
+                    <div class="card-content">
+                        <div class="post-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${post.meta}</span>
+                            <span><i class="fas fa-tag"></i> ${post.type === 'video' ? '视频' : (post.type === 'guide' ? '攻略' : (post.type === 'review' ? '评测' : '快讯'))}</span>
+                            ${scoreHtml}
+                        </div>
+                        <h2 class="post-title">${post.title}</h2>
+                        <p class="post-excerpt">${post.excerpt}</p>
+                        <div class="tag-group">
+                            ${post.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                        </div>
+                        <a href="#" class="btn-read">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    // 侧边栏动态渲染
+    function renderSidebar() {
+        // 热门游戏榜
+        const trendingHtml = trendingGamesList.map(game => `
+            <div class="trending-item">
+                <img class="trending-img" src="${game.img}" alt="${game.name}">
+                <div>
+                    <div class="trending-title">${game.name}</div>
+                    <span style="color: var(--accent); font-size:0.75rem;">🔥 玩家评分 ${game.score}</span>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById("trendingGames").innerHTML = trendingHtml;
+
+        // 精选视频列表
+        const featuredVideoHtml = sideVideos.map(v => `
+            <div class="trending-item">
+                <img class="trending-img" src="${v.img}" alt="video" style="border-radius: 12px;">
+                <div>
+                    <div class="trending-title">${v.title}</div>
+                    <span class="text-muted" style="font-size: 0.7rem;">📺 ${v.views} 播放</span>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById("featuredVideos").innerHTML = featuredVideoHtml;
+
+        // 高分推荐
+        const ratedHtml = topRatedGames.map(g => `
+            <div style="display:flex; align-items: center; gap: 12px; margin-bottom: 14px; border-bottom:1px dashed var(--border-light); padding-bottom:8px;">
+                <img src="${g.img}" alt="${g.name}" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+                <div style="flex: 1;">
+                    <span style="font-weight: 500;">${g.name}</span>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">${g.desc}</div>
+                </div>
+                <span style="background:var(--accent-soft); padding:2px 10px; border-radius: 50px;">${g.rating}</span>
+            </div>
+        `).join('');
+        document.getElementById("topRated").innerHTML = ratedHtml;
+    }
+
+    // 分类点击事件 + 搜索联动
+    function initEvents() {
+        const categoryItems = document.querySelectorAll(".category-item");
+        categoryItems.forEach(item => {
+            item.addEventListener("click", () => {
+                categoryItems.forEach(ci => ci.classList.remove("active"));
+                item.classList.add("active");
+                currentCategory = item.getAttribute("data-cat");
+                renderPosts();
+            });
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        searchInput.addEventListener("input", (e) => {
+            searchKeyword = e.target.value;
+            renderPosts();
+        });
+    }
+
+    // 黑暗模式切换 + 本地存储
+    function initDarkMode() {
+        const themeBtn = document.getElementById("themeToggle");
+        const isDark = localStorage.getItem("theme") === "dark";
+        if (isDark) {
+            document.body.classList.add("dark");
+            themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            const isNowDark = document.body.classList.contains("dark");
+            localStorage.setItem("theme", isNowDark ? "dark" : "light");
+            themeBtn.innerHTML = isNowDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+    }
+
+    // 模拟「视频章节」与动态“视频时间戳”功能的小提示（控制台友好），其实可扩展，但展现设计
+    // 额外增加对视频卡片上的模拟悬浮或点击效果提示: 不做太复杂，但体现“视频图文融合”
+    function addExtraFeaturesNotice() {
+        // 只是为了体现我们支持未来加入时间戳功能，在控制台输出即可，也可以在卡片上增加虚拟标记
+        console.log("网站已支持图文+视频融合，可扩展视频章节、互动地图等功能。");
+    }
+
+    // 初始化所有
+    function init() {
+        renderPosts();
+        renderSidebar();
+        initEvents();
+        initDarkMode();
+        addExtraFeaturesNotice();
+        initScrollEffects();
+        initLazyLoading();
+    }
+
+    // 滚动效果
+    function initScrollEffects() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有文章卡片
+        document.querySelectorAll('.post-card, .widget').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    }
+
+    // 懒加载图片
+    function initLazyLoading() {
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    }
+
+    // 添加平滑滚动到顶部按钮
+    function addScrollToTopButton() {
+        const button = document.createElement('button');
+        button.id = 'scrollToTop';
+        button.innerHTML = '<i class="fas fa-arrow-up"></i>';
+        button.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            z-index: 999;
+        `;
+        document.body.appendChild(button);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                button.style.opacity = '1';
+                button.style.visibility = 'visible';
+            } else {
+                button.style.opacity = '0';
+                button.style.visibility = 'hidden';
+            }
+        });
+
+        button.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // 初始化滚动到顶部按钮
+    addScrollToTopButton();
+
+    init();
+</script>
+</body>
+</html>
